@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rewards Pro Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Rewards Tracker</h1>
+            <div class="goal-input">
+                <label>Goal:</label>
+                <input type="number" id="targetGoal" value="10000">
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="card"><small>Total Coins</small><h2 id="statTotal">0</h2></div>
+            <div class="card"><small>Days Tracked</small><h2 id="statDays">0</h2></div>
+            <div class="card"><small>Daily Avg</small><h2 id="statAvg">0</h2></div>
+            <div class="card"><small>Days to Goal</small><h2 id="statDaysRemaining" style="color: var(--primary);">--</h2></div>
+        </div>
+
+        <div class="card projection-banner">
+            <small>Estimated Finish Date</small>
+            <h3 id="statFinish">--</h3>
+        </div>
+
+        <section class="chart-wrapper">
+            <div class="card chart-card">
+                <div class="chart-header">
+                    <h3>Daily Gains & Scatter</h3>
+                    <div id="todayGainLabel" class="badge">Today: +0</div>
+                </div>
+                <canvas id="combinedCanvas"></canvas>
+            </div>
+
+            <div class="card chart-card">
+                <div class="chart-header">
+                    <h3>Progress to Goal (%)</h3>
+                    <div id="percentLabel" class="badge">0%</div>
+                </div>
+                <canvas id="percentBarCanvas"></canvas>
+            </div>
+        </section>
+
+        <section class="input-section card">
+            <form id="entryForm" class="form-group">
+                <input type="date" id="entryDate" required>
+                <input type="number" id="entryCoins" placeholder="Cumulative Total" required>
+                <button type="submit">Save Entry</button>
+            </form>
+            <div class="action-bar">
+                <button id="exportBtn" class="btn-alt">Export JSON</button>
+                <button id="importBtn" class="btn-alt">Import JSON</button>
+                <button id="clearBtn" class="btn-danger">Clear All</button>
+                <input type="file" id="fileInput" hidden accept=".json">
+            </div>
+        </section>
+
+        <section class="card history-card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Total</th><th>Gain</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
